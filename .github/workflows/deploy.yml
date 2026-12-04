@@ -26,22 +26,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
-          cache-dependency-path: E-Waste-360/pnpm-lock.yaml
-
-      - name: Install pnpm
-        run: npm install -g pnpm
+          cache-dependency-path: pnpm-lock.yaml
 
       - name: Install dependencies
-        working-directory: E-Waste-360
         run: pnpm install --frozen-lockfile
 
       - name: Build
-        working-directory: E-Waste-360
         run: pnpm build
 
       - name: Setup Pages
@@ -50,7 +50,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: E-Waste-360/dist
+          path: dist
 
       - name: Deploy
         id: deployment
