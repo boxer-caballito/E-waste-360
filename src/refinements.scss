@@ -1,0 +1,387 @@
+// Full-card links keep the original palette and spacing, with a real destination.
+.cycle-reveal {
+  display: flex;
+}
+.cycle-card {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  &:hover {
+    box-shadow: 0 12px 26px #2444380b;
+  }
+  .cycle-arrow {
+    transition:
+      transform 0.25s,
+      opacity 0.25s;
+  }
+  &:hover .cycle-arrow,
+  &:focus-visible .cycle-arrow {
+    transform: translate(3px, -3px);
+    opacity: 1;
+  }
+}
+.eco-art {
+  .rear-foliage {
+    transform-origin: 484px 370px;
+    animation: foliage-sway 7s ease-in-out infinite;
+  }
+  .front-foliage {
+    transform-origin: 126px 371px;
+    animation: foliage-sway 6s ease-in-out -2s infinite;
+  }
+  .keyboard,
+  .mouse {
+    animation: none;
+  }
+  .computer {
+    animation-name: polished-computer-float;
+  }
+}
+@keyframes foliage-sway {
+  0%,
+  100% {
+    rotate: -0.7deg;
+  }
+  50% {
+    rotate: 1deg;
+  }
+}
+@keyframes polished-computer-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.section-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #244438;
+  isolation: isolate;
+  animation: splash-cover 0.18s ease-out both;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #fbfcf8a8;
+    z-index: -1;
+  }
+  &.is-leaving {
+    animation: splash-uncover 0.32s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+}
+.splash-brand {
+  position: absolute;
+  top: 33px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font:
+    500 15px "Outfit",
+    sans-serif;
+  color: #688064;
+}
+.splash-content {
+  text-align: center;
+  padding: 25px;
+  animation: splash-arrive 0.46s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.splash-halo {
+  position: relative;
+  width: 300px;
+  height: 255px;
+  margin: 0 auto 22px;
+  > span {
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    top: 9px;
+    left: 35px;
+    border-radius: 50%;
+    background: #ffffff6e;
+  }
+  > span + span {
+    width: 266px;
+    height: 266px;
+    top: -9px;
+    left: 17px;
+    border: 1px dashed #8ca0783b;
+    background: none;
+    animation: splash-orbit 6s linear infinite;
+  }
+}
+.splash-scene {
+  width: 300px;
+  height: 240px;
+  position: relative;
+  overflow: visible;
+}
+.splash-section {
+  display: inline-block;
+  border: 1px solid #6c806922;
+  border-radius: 24px;
+  padding: 7px 14px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  background: #ffffff80;
+}
+.splash-content h2 {
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: -1.2px;
+  margin-top: 17px;
+}
+.splash-content p {
+  color: #71806a;
+  font-size: 12px;
+  margin-top: 10px;
+}
+.splash-trail {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #8ca078;
+    animation: splash-dot 0.8s ease-in-out infinite;
+    &:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+    &:nth-child(3) {
+      animation-delay: 0.2s;
+    }
+  }
+}
+.splash-foot {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 8px;
+  letter-spacing: 2.5px;
+  color: #8c977e;
+}
+.splash-bob {
+  animation: splash-bob 0.95s ease-in-out infinite;
+}
+.splash-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: splash-blink 1.05s ease-in-out infinite;
+}
+.splash-wave {
+  animation: splash-wave 0.6s ease-in-out infinite alternate;
+}
+.splash-file {
+  animation: splash-file 0.9s ease-in-out both;
+}
+.splash-sprout {
+  transform-origin: 150px 152px;
+  animation: splash-grow 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.splash-drop {
+  animation: splash-drop 0.9s ease-in-out infinite;
+}
+.splash-friend {
+  animation: splash-bob 0.85s ease-in-out infinite;
+}
+.splash-heart {
+  transform-origin: 150px 30px;
+  animation: splash-heart 0.9s ease-in-out infinite;
+}
+.splash-sparkle {
+  transform-origin: center;
+  animation: splash-glint 1s ease-in-out infinite;
+}
+@keyframes splash-cover {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes splash-uncover {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes splash-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes splash-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -7px;
+  }
+}
+@keyframes splash-blink {
+  0%,
+  38%,
+  57%,
+  100% {
+    scale: 1 1;
+  }
+  46% {
+    scale: 1 0.15;
+  }
+}
+@keyframes splash-wave {
+  from {
+    rotate: -8deg;
+  }
+  to {
+    rotate: 9deg;
+  }
+}
+@keyframes splash-file {
+  0% {
+    translate: 0 -24px;
+    rotate: -5deg;
+  }
+  70%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+@keyframes splash-grow {
+  from {
+    scale: 0.7 0.5;
+    opacity: 0.3;
+  }
+  to {
+    scale: 1 1;
+    opacity: 1;
+  }
+}
+@keyframes splash-drop {
+  0% {
+    translate: 0 -7px;
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    translate: 0 15px;
+    opacity: 0;
+  }
+}
+@keyframes splash-heart {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.1;
+  }
+}
+@keyframes splash-glint {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes splash-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+    translate: 0 0;
+  }
+  50% {
+    opacity: 1;
+    translate: 0 -3px;
+  }
+}
+@keyframes splash-orbit {
+  to {
+    rotate: 25deg;
+  }
+}
+@media (max-width: 560px) {
+  .splash-content h2 {
+    font-size: 29px;
+    max-width: 320px;
+  }
+  .splash-content p {
+    font-size: 11px;
+  }
+  .splash-halo {
+    margin-bottom: 18px;
+  }
+}
+@media (max-height: 560px) {
+  .splash-halo {
+    height: 190px;
+    scale: 0.75;
+    margin-block: -30px -15px;
+  }
+  .splash-content h2 {
+    font-size: 26px;
+  }
+  .splash-trail {
+    margin-top: 12px;
+  }
+  .splash-brand {
+    top: 15px;
+  }
+  .splash-foot {
+    bottom: 12px;
+  }
+}
+.reduce-motion .rear-foliage,
+.reduce-motion .front-foliage {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-splash {
+    display: none;
+  }
+  .eco-art .rear-foliage,
+  .eco-art .front-foliage {
+    animation: none;
+  }
+}
+
+// Keep the caption clear of the rear planter and its stem.
+.eco-art .label-two {
+  bottom: -32px;
+  right: 0;
+}
+
+.hero-visual { padding-bottom: 38px; }
+
+@media(min-width:1100px){.team-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
